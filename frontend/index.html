@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-board="lavender">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChessCV — Physical Chessboard vs. AI</title>
+  <link rel="stylesheet" href="/static/css/clay.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <button id="btn-toggle-sidebar" class="clay-btn sm" aria-label="Toggle menu">☰</button>
+        <div class="brand-badge" aria-hidden="true">♞</div>
+        <span>ChessCV</span>
+      </div>
+      <div class="topbar-right">
+        <div id="chip-user" class="chip" title="Active player"></div>
+        <div id="chip-tc" class="chip" title="Time control">10+0</div>
+        <div id="chip-cam" class="chip" title="Camera status">
+          <span class="dot amber"></span><span>Camera</span>
+        </div>
+        <button id="btn-theme" class="clay-btn sm" aria-label="Toggle dark clay theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <nav id="sidebar" class="clay-card sidebar" aria-label="Main navigation"></nav>
+
+      <main class="center-stage">
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          <span>Your move</span>
+        </div>
+
+        <section id="view-play" class="center-stage" style="width:100%">
+          <div class="board-row">
+            <div id="eval-bar" class="eval-bar hidden" aria-label="Engine evaluation bar">
+              <div id="eval-fill" class="eval-fill" style="height:50%"></div>
+              <div id="eval-label" class="eval-label">0.0</div>
+            </div>
+            <div id="board-wrap" class="board-wrap">
+              <div id="chess-grid" class="chess-grid" role="grid" aria-label="Digital chessboard"></div>
+              <svg id="arrow-layer" class="board-arrow-layer" viewBox="0 0 640 640" aria-hidden="true"></svg>
+              <div id="board-fx-layer" class="board-fx-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="row" style="justify-content:center">
+            <button id="btn-capture" class="clay-btn primary" title="Verify the move you just made on the physical board (Space)">✓ Check My Move <span style="opacity:.78;font-size:.76rem">(Space)</span></button>
+            <span id="chip-countdown" class="chip" title="Automatic 5-second camera tracking">🟢 Auto-Scan 5s</span>
+            <button id="btn-switch-side" class="clay-btn sm" title="Switch which side you play against Stockfish">⇄ Switch Side</button>
+            <button id="btn-return-live" class="clay-btn accent sm hidden">↩ Return to Live Game</button>
+          </div>
+          <div id="play-disagree-box" class="cv-status-bar hidden" style="width:100%;max-width:580px"></div>
+          <div id="best-line-box" class="muted hidden"></div>
+        </section>
+
+        <section id="view-panel" class="panel-view hidden"></section>
+      </main>
+
+      <aside class="right-col">
+        <div id="card-top" class="clay-card player-card"></div>
+
+        <div id="live-cam-card" class="clay-card live-cam-mini">
+          <div class="row between" style="margin-bottom:6px">
+            <strong style="font-size:0.9rem">Live Board &amp; Piece Detection</strong>
+            <div class="row" style="gap:5px">
+              <button id="btn-learn-memory" class="clay-btn sm" style="padding:4px 9px;font-size:0.73rem" title="Refine remembered piece size/shape profiles and empty-square color baselines">🧠 Learn</button>
+              <button id="btn-auto-lock" class="clay-btn accent sm" style="padding:4px 9px;font-size:0.73rem" title="Auto-detect 8x8 grid &amp; colors with zero clicks">✨ Auto-Lock</button>
+              <button id="btn-quick-cal" class="clay-btn sm" style="padding:4px 9px;font-size:0.73rem" title="Adjust 4 board corners manually">Corners</button>
+            </div>
+          </div>
+          <div class="row between" style="margin-bottom:7px;gap:6px">
+            <span id="play-side-summary" class="muted" style="font-weight:800;font-size:0.74rem">You: White vs Stockfish: Black</span>
+            <span id="play-piece-summary" class="muted" style="font-weight:800;font-size:0.74rem">32/32 pieces</span>
+          </div>
+          <div class="cv-canvas-wrap mini">
+            <canvas id="play-cam-canvas" width="640" height="360"></canvas>
+          </div>
+        </div>
+
+        <div class="clay-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row between">
+            <strong>Move Tracker</strong>
+            <div class="row" style="gap:6px">
+              <button id="btn-export-pgn" class="clay-btn sm" title="Download PGN">PGN</button>
+              <button id="btn-copy-fen" class="clay-btn sm" title="Copy FEN">FEN</button>
+              <a id="link-lichess" class="clay-btn sm" target="_blank" rel="noopener noreferrer" style="text-decoration:none">↗</a>
+            </div>
+          </div>
+          <div id="move-list" class="move-list" aria-label="Move history"></div>
+          <div class="controls-grid">
+            <button id="btn-undo" class="clay-btn sm">↩ Undo</button>
+            <button id="btn-flip" class="clay-btn sm">⇅ Flip</button>
+            <button id="btn-pause" class="clay-btn sm">⏸ Pause</button>
+            <button id="btn-draw" class="clay-btn sm">½ Draw</button>
+            <button id="btn-resign" class="clay-btn sm danger" style="grid-column:span 2">⚑ Resign</button>
+          </div>
+        </div>
+
+        <div id="card-bottom" class="clay-card player-card"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toasts" class="toast-container" aria-live="polite"></div>
+  <div id="modal-root" class="hidden"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

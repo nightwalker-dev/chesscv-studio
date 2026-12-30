@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Runtime data, SQLite DB, calibrations, model weights, local binaries
+.bin/
+data/
+datasets/
+models/*.pt
+models/*.pth
+models/*.onnx
+models/pretrained/
+runs/
+!models/.gitkeep
+games/
+*.sqlite3
+*.db
+*.pgn
+
+# Environment & secrets
+.env
+.env.*
+
+# Local media / OS
+*.mp4
+*.log
+.DS_Store
+Thumbs.db
+checkpoints/
+data new/
+*.zip
+baadal-aur-aasman/
+stockfish/stockfish-bin

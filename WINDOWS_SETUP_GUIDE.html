@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChessCV Windows Setup Guide</title>
+  <style>
+    :root { --ink:#25231d; --muted:#69645a; --yellow:#f1d34a; --paper:#fffefa; --line:#ded7c4; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#efede5; font-family:Aptos,"Segoe UI",Arial,sans-serif; font-size:10.5pt; line-height:1.42; }
+    .page { width:8.27in; min-height:11.69in; margin:0 auto 18px; padding:.62in .68in; background:var(--paper); position:relative; page-break-after:always; overflow:hidden; }
+    .page:last-child { page-break-after:auto; }
+    .cover { background:linear-gradient(135deg,rgba(241,211,74,.18),transparent 42%),var(--paper); }
+    h1,h2,h3 { margin-top:0; }
+    h1 { font-size:32pt; line-height:1.05; max-width:6.3in; margin:1.2in 0 .18in; }
+    h2 { font-size:19pt; border-bottom:3px solid var(--yellow); padding-bottom:7px; margin:0 0 16px; }
+    h3 { font-size:12.5pt; margin:15px 0 6px; }
+    p { margin:5px 0 10px; }
+    ul,ol { margin:5px 0 12px 22px; padding-left:14px; }
+    li { margin:4px 0; }
+    code,pre { font-family:Consolas,"Courier New",monospace; background:#f3f0e5; border:1px solid #dfdac8; border-radius:5px; }
+    code { padding:1px 5px; font-size:9pt; }
+    pre { padding:9px 11px; margin:8px 0 12px; white-space:pre-wrap; word-break:break-word; font-size:9pt; }
+    table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:9.5pt; }
+    th { background:var(--ink); color:white; text-align:left; padding:7px 8px; }
+    td { border:1px solid var(--line); padding:7px 8px; vertical-align:top; }
+    .subtitle { color:var(--muted); font-size:15pt; max-width:5.8in; }
+    .badge { display:inline-block; margin-top:.18in; padding:7px 12px; border-radius:999px; background:var(--yellow); font-weight:700; }
+    .warning { border-left:5px solid #d7a900; background:#fff7cd; padding:11px 13px; margin:14px 0; }
+    .step { width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--yellow); font-weight:800; margin-right:8px; }
+    .footer { position:absolute; left:.68in; right:.68in; bottom:.32in; color:#918a79; font-size:8pt; border-top:1px solid var(--line); padding-top:6px; }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="badge">Windows 10 / Windows 11</div>
+    <h1>ChessCV<br>Setup Guide</h1>
+    <p class="subtitle">Yellow board calibration, YOLO piece detection, physical camera setup, and Stockfish on Windows</p>
+    <table style="margin-top:1.1in;width:5.8in">
+      <tr><th>Component</th><th>Purpose</th></tr>
+      <tr><td>Yellow 8×8 grid</td><td>Align and save the physical board calibration</td></tr>
+      <tr><td>YOLO weights</td><td>Optional live 12-class chess-piece detection</td></tr>
+      <tr><td>Stockfish</td><td>Native Windows chess engine for move selection</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h2>1. Prepare Windows</h2>
+    <div class="warning"><strong>Do not use the macOS Stockfish binary.</strong> The archive contains <code>stockfish-macos-universal</code>, which is not executable on Windows. Download a native Windows build.</div>
+    <h3><span class="step">1</span>Install Python</h3>
+    <ol>
+      <li>Install 64-bit Python 3.10 or newer from <code>python.org/downloads/windows</code>.</li>
+      <li>Select <strong>Add python.exe to PATH</strong> during installation.</li>
+      <li>Install Microsoft Visual C++ Redistributable if Windows reports missing DLL files.</li>
+    </ol>
+    <h3><span class="step">2</span>Extract the project</h3>
+    <p>Extract <code>yellow-yolo-stockfish-all-files.zip</code> to a short path:</p>
+    <pre>C:\ChessCV</pre>
+    <p>Confirm that it contains <code>backend</code>, <code>frontend</code>, and <code>models</code>.</p>
+    <h3><span class="step">3</span>Open PowerShell</h3>
+    <pre>cd C:\ChessCV</pre>
+    <p>You do not need Git for local installation.</p>
+    <div class="footer">ChessCV • Windows Setup Guide • 1</div>
+  </section>
+
+  <section class="page">
+    <h2>2. Create the Python environment</h2>
+    <pre>py -3.11 -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"</pre>
+    <p>If <code>py -3.11</code> is unavailable, use:</p>
+    <pre>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"</pre>
+    <h3>Optional YOLO support</h3>
+    <p>The archive already includes the <code>.pt</code> weights. YOLO support is not required for base ChessCV operation.</p>
+    <pre>python -m pip install -e ".[yolo]"</pre>
+    <p>YOLO support requires PyTorch and Ultralytics. For a low-specification PC, skip this step. Ultralytics YOLO is AGPL-3.0.</p>
+    <h3>Install native Stockfish</h3>
+    <ol>
+      <li>Download a Windows build from <code>stockfishchess.org/download</code>.</li>
+      <li>Extract it.</li>
+      <li>Copy the executable to <code>C:\ChessCV\stockfish-windows-x86-64.exe</code>.</li>
+    </ol>
+    <div class="warning">If Windows Security shows a warning, open the executable's Properties, choose <strong>Unblock</strong>, and apply.</div>
+    <div class="footer">ChessCV • Windows Setup Guide • 2</div>
+  </section>
+
+  <section class="page">
+    <h2>3. Start ChessCV</h2>
+    <p>Keep the virtual environment active and run:</p>
+    <pre>python -m chesscv --host 127.0.0.1 --port 8000 --stockfish "C:\ChessCV\stockfish-windows-x86-64.exe"</pre>
+    <p>Keep this terminal open, then visit:</p>
+    <pre>http://127.0.0.1:8000/</pre>
+    <h3>Camera source examples</h3>
+    <table>
+      <tr><th>Command</th><th>Use</th></tr>
+      <tr><td><code>--source 0</code></td><td>Select webcam index 0</td></tr>
+      <tr><td><code>--source 1</code></td><td>Select a second webcam</td></tr>
+      <tr><td><code>--source mock</code></td><td>Run an app/UI test without a camera</td></tr>
+    </table>
+    <pre>python -m chesscv --host 127.0.0.1 --port 8000 --source 0 --stockfish "C:\ChessCV\stockfish-windows-x86-64.exe"</pre>
+    <p>Press <code>Ctrl+C</code> in the terminal to stop ChessCV.</p>
+    <h3>Set Stockfish for the session</h3>
+    <pre>$env:STOCKFISH_PATH = "C:\ChessCV\stockfish-windows-x86-64.exe"
+python -m chesscv --host 127.0.0.1 --port 8000</pre>
+    <div class="footer">ChessCV • Windows Setup Guide • 3</div>
+  </section>
+
+  <section class="page">
+    <h2>4. Camera and yellow grid setup</h2>
+    <h3>Camera placement</h3>
+    <ol>
+      <li>Mount or place the camera directly above the board.</li>
+      <li>Make all 64 squares and all four outer corners visible.</li>
+      <li>Use even, diffused lighting and reduce glare.</li>
+      <li>Do not move the board or camera after saving calibration.</li>
+    </ol>
+    <h3>Enable Windows camera access</h3>
+    <ol>
+      <li>Open <strong>Windows Settings → Privacy &amp; security → Camera</strong>.</li>
+      <li>Allow camera access for desktop apps.</li>
+      <li>Close Teams, Zoom, browsers, and other apps using the camera.</li>
+    </ol>
+    <h3>Calibrate the board</h3>
+    <ol>
+      <li>Open the <strong>Camera</strong> tab and select the webcam.</li>
+      <li>Select <strong>Calibrate</strong>.</li>
+      <li>Mark top-left, top-right, bottom-right, then bottom-left.</li>
+      <li>Check that the yellow 8×8 grid matches the board.</li>
+      <li>Select <strong>Confirm &amp; Save Grid</strong>.</li>
+    </ol>
+    <p>Press <code>B</code> or use <strong>Recalibrate Baseline</strong> after moving the camera, moving the board, or changing room lighting.</p>
+    <div class="footer">ChessCV • Windows Setup Guide • 4</div>
+  </section>
+
+  <section class="page">
+    <h2>5. Play and troubleshoot</h2>
+    <h3>Playing a move</h3>
+    <ol>
+      <li>Start with the normal initial position.</li>
+      <li>Move a piece on the physical board.</li>
+      <li>Remove your hand completely from the camera view.</li>
+      <li>Press <code>Space</code>, <code>Enter</code>, or <strong>Check My Move</strong>.</li>
+      <li>Copy Stockfish's displayed reply onto the physical board.</li>
+    </ol>
+    <table>
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td><code>Space</code> / <code>Enter</code></td><td>Check the move</td></tr>
+      <tr><td><code>B</code></td><td>Recalibrate baseline</td></tr>
+      <tr><td><code>F</code></td><td>Flip digital board</td></tr>
+      <tr><td><code>P</code></td><td>Pause/resume clock</td></tr>
+      <tr><td><code>U</code></td><td>Undo turn</td></tr>
+      <tr><td><code>Esc</code></td><td>Close dialog</td></tr>
+    </table>
+    <h3>Common fixes</h3>
+    <ul>
+      <li><strong>Stockfish unavailable:</strong> verify <code>Test-Path "C:\ChessCV\stockfish-windows-x86-64.exe"</code> returns <code>True</code>.</li>
+      <li><strong>No camera:</strong> check Windows privacy access and try <code>--source 0</code> or <code>--source 1</code>.</li>
+      <li><strong>Move not detected:</strong> remove the hand, wait for tracking to settle, and press <strong>Check My Move</strong>.</li>
+      <li><strong>Yellow grid shifted:</strong> recalibrate all four corners and keep the board stationary.</li>
+      <li><strong>Port busy:</strong> use <code>--port 8080</code>, then open <code>http://127.0.0.1:8080/</code>.</li>
+    </ul>
+    <div class="footer">ChessCV • Windows Setup Guide • 5</div>
+  </section>
+</body>
+</html>

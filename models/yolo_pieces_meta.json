@@ -1,0 +1,26 @@
+{
+  "name": "yolo26s_1280_multiangle_v3",
+  "base_model": "models/yolo_pieces_best.pt",
+  "p2_head": false,
+  "license": "AGPL-3.0 (Ultralytics YOLO)",
+  "imgsz": 1280,
+  "epochs": 32,
+  "batch": 4,
+  "device": "mps",
+  "elapsed_sec": 150.3,
+  "best_pt": "/Users/pl/Downloads/chess/runs/chesscv/yolo26s_1280_multiangle_v3/weights/best.pt",
+  "val_mAP50": 0.6244,
+  "val_mAP50_95": 0.2355,
+  "val_precision": 0.5508,
+  "val_recall": 0.6557,
+  "augmentations": {
+    "flipud": 0.0,
+    "fliplr": 0.5,
+    "degrees": 3.0,
+    "hsv_h": 0.005,
+    "hsv_s": 0.15,
+    "hsv_v": 0.15,
+    "mixup": 0.0,
+    "copy_paste": 0.0
+  }
+}

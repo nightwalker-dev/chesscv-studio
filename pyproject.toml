@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel>=0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chesscv"
+version = "1.0.0"
+description = "ChessCV: Physical chessboard vs. Stockfish AI with FastAPI, WebSockets, OpenCV, and a claymorphism UI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.162.4",
+    "uvicorn==0.54.0",
+    "websockets==17.4",
+    "pydantic==2.14.3",
+    "opencv-python==5.0.0.93",
+    "chess==1.11.2",
+    "numpy==2.5.4",
+]
+
+[project.optional-dependencies]
+# Optional PyTorch CNN piece-type classifier (BSD-3-Clause).
+# Ultralytics YOLO is intentionally omitted because it is AGPL-3.0.
+ml = [
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "Pillow==13.0.0",
+]
+# Optional Ultralytics YOLO26s 12-class piece detector (AGPL-3.0).
+# Commercial closed-source distribution requires an Ultralytics Enterprise License.
+yolo = [
+    "ultralytics==8.4.251",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+]
+
+[project.scripts]
+chesscv = "backend.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "chesscv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

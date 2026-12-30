@@ -1,0 +1,25 @@
+{
+  "name": "yolo26s_960",
+  "base_model": "/Users/pl/Downloads/chess/models/pretrained/yolo26s.pt",
+  "license": "AGPL-3.0 (Ultralytics YOLO)",
+  "imgsz": 960,
+  "epochs": 40,
+  "batch": 3,
+  "device": "mps",
+  "elapsed_sec": 73.7,
+  "best_pt": "/Users/pl/Downloads/chess/runs/chesscv/yolo26s_960/weights/best.pt",
+  "val_mAP50": 0.0333,
+  "val_mAP50_95": 0.0069,
+  "val_precision": 0.0383,
+  "val_recall": 0.2656,
+  "augmentations": {
+    "flipud": 0.0,
+    "fliplr": 0.5,
+    "degrees": 3.0,
+    "hsv_h": 0.005,
+    "hsv_s": 0.15,
+    "hsv_v": 0.15,
+    "mixup": 0.0,
+    "copy_paste": 0.0
+  }
+}
