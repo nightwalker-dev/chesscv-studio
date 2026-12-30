@@ -84,3 +84,12 @@ All tests run cleanly without a webcam or physical board using `MockCamera` and 
 - **Camera red / no frame:** verify camera index (`0`, `1`, ...), close apps using the webcam, and grant OS camera permissions.
 - **Stockfish not found:** install Stockfish (`brew install stockfish`) or set `STOCKFISH_PATH`.
 - **Low confidence / ambiguity:** pull your hand completely out of frame, reduce glare, and press `B` to refresh the baseline.
+
+---
+
+<div align="center">
+
+**Tags & Hashtags:**
+`#everythingaddyourself` `#chesscv` `#computervision` `#opencv` `#stockfish` `#fastapi` `#python` `#claymorphism`
+
+</div>
